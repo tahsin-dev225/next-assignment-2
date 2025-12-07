@@ -30,7 +30,7 @@ const loginUser = async(email : string, password : string) =>{
   }
 
   const secret ="";
-  const token = jwt.sign({name : user.name, email : user.email, role : user.role},config.jwtSecret as string,{
+  const token = jwt.sign({name : user.name, email : user.email, role : user.role, userId : user.id},config.jwtSecret as string,{
     expiresIn : '7d'
   })
 

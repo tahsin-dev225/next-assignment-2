@@ -13,7 +13,7 @@ const initDB = async () =>{
     name VARCHAR(80) NOT NULL,
     email VARCHAR(100) UNIQUE NOT NULL CHECK (email = LOWER(email)),
     password TEXT NOT NULL CHECK (length(password) >= 6),
-    phone VARCHAR(15) NOT NULL,
+    phone TEXT NOT NULL,
     role VARCHAR(50) NOT NULL,
     created_at TIMESTAMP DEFAULT NOW(),
     updated_at TIMESTAMP DEFAULT NOW()

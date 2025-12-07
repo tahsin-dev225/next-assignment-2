@@ -49,11 +49,16 @@ const getSingleBooking = async (id: string) =>{
   return result;
 }
 
-const updateBooking = async (id : string, vehicle_name :string, type :string, registration_number :string, daily_rent_price : number, availability_status : string ) => {
-  const result = await pool.query(`UPDATE bookings SET vehicle_name=$1, type=$2, registration_number=$3, daily_rent_price=$4, availability_status=$5 WHERE id=$6 RETURNING *`,
-   [vehicle_name, type, registration_number, daily_rent_price, availability_status,id]);
+
+const updateBooking = async (id : string, status : string ) => {
+
+  const result = await pool.query(`UPDATE bookings SET status=$1 WHERE id=$2 RETURNING *`,
+   [ status,id]);
+
   return result;
 }
+
+
 
 const deleteBooking = async(id : string) =>{
   const result = await pool.query('DELETE FROM bookings WHERE id = $1', [id]);

@@ -13,7 +13,9 @@ const getSingleUser = async (id: string) =>{
 }
 
 const updateUser = async (name :string, email: string, phone : string, role : string, id : string) => {
-  const result = await pool.query(`UPDATE users SET name=$1, email=$2 phone=$3 role=$4 WHERE id=$5 RETURNING *`, [name , email, phone, role, id]);
+  console.log(name,email,phone,role)
+  const result = await pool.query(`UPDATE users SET name=$1, email=$2, phone=$3, role=$4 WHERE id=$5 RETURNING *`, [name , email, phone, role, id]);
+  
   return result;
 }
 
